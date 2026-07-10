@@ -4,14 +4,25 @@ Application Streamlit one-page pour calculer les performances thermiques d'une p
 
 ## Installation
 
+Avec `uv` (recommandé — installe aussi le package `thermibat` correctement) :
+
+```bash
+uv sync
+```
+
+Ou avec `pip` :
+
 ```bash
 pip install -r requirements.txt
+pip install -e .   # nécessaire pour que `import thermibat` fonctionne (tests inclus)
 ```
 
 ## Lancement
 
 ```bash
 streamlit run app.py
+# ou, avec uv :
+uv run streamlit run app.py
 ```
 
 ## Utilisation
@@ -44,8 +55,9 @@ mortier, carrelage, parquet chêne, PVC, verre.
 
 ```
 energy-tool/
-├── app.py                    # Interface Streamlit (utilise le package thermibat)
-├── thermibat/                # Package Python de calcul thermique (réutilisable hors Streamlit)
+├── app.py                    # Interface Streamlit (utilise calculator.py, indépendante de thermibat)
+├── calculator.py              # Calculs thermiques historiques utilisés par app.py
+├── thermibat/                # Package Python de calcul thermique (livrable, réutilisable hors Streamlit)
 │   ├── materials.py          # Bibliothèque de matériaux (λ, ρ, Cp)
 │   ├── walls.py               # Parois multicouches, validation des unités
 │   ├── thermal.py             # R, U, ponts thermiques, inertie, déphasage, seuils
